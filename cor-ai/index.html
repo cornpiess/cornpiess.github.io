@@ -3,104 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0920">
 <title>Cor AI: interactive adventures for children aged 6–8</title>
 <meta name="description" content="Cor AI is an interactive adventure app for children aged 6 to 8 on iPhone and iPad. Your child makes choices, takes the controls and helps a friend. No ads, no account, not a chatbot. In development, not on the App Store yet.">
 <link rel="icon" href="assets/icon.png">
 <link rel="canonical" href="https://cornpiess.github.io/cor-ai/"><link rel="alternate" hreflang="en" href="https://cornpiess.github.io/cor-ai/"><link rel="alternate" hreflang="zh-CN" href="https://cornpiess.github.io/cor-ai/zh.html"><meta property="og:type" content="website"><meta property="og:title" content="Cor AI: interactive adventures for children aged 6–8"><meta property="og:description" content="Cor AI is an interactive adventure app for children aged 6 to 8 on iPhone and iPad. Your child makes choices, takes the controls and helps a friend. No ads, no account, not a chatbot. In development, not on the App Store yet."><meta property="og:url" content="https://cornpiess.github.io/cor-ai/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Cor AI", "description": "Cor AI is an interactive adventure app for children aged 6 to 8 on iPhone and iPad. Your child makes choices, takes the controls and helps a friend. No ads, no account, not a chatbot. In development, not on the App Store yet.", "operatingSystem": "iOS, iPadOS", "applicationCategory": "EntertainmentApplication", "inLanguage": ["en", "zh-CN"], "author": {"@type": "Person", "name": "Zhu Hong"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 6, "suggestedMaxAge": 8}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Cor AI?", "acceptedAnswer": {"@type": "Answer", "text": "Cor AI is an interactive adventure app for children aged 6 to 8. The child is part of the story: they make choices and act, and the friends in the story respond."}}, {"@type": "Question", "name": "Is it a cartoon or a game?", "acceptedAnswer": {"@type": "Answer", "text": "It is an interactive story. It is not an endless feed of short videos, not a game built around chasing rewards, and not a story your child only watches."}}, {"@type": "Question", "name": "Does it use AI? Is it a chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "We use AI tools to help create the animation, stories and voices. It is not a chatbot. Nothing is generated while your child plays: every line and reply comes inside the app."}}, {"@type": "Question", "name": "What languages does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Character voices are in English. The interface and subtitles are available in English and Chinese."}}, {"@type": "Question", "name": "What information does it collect?", "acceptedAnswer": {"@type": "Answer", "text": "We do not collect personal information from children. What your child does in the app is saved on your device. Apple handles payments."}}, {"@type": "Question", "name": "Can I get it now?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Cor AI is still in development and is not on the App Store."}}, {"@type": "Question", "name": "Who makes it?", "acceptedAnswer": {"@type": "Answer", "text": "Cor AI is made by Zhu Hong."}}]}]}</script>
 <style>@font-face{font-family:'Fredoka';src:url(assets/Fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
-/* mobile-first single column; one colour band per idea, taken from the App Store art */
-:root{--ink:#2b2350;--paper:#ffffff;--mist:#f4f2fc;--brand:#6a4cc4;--sun:#ffc94d;--night:#0d1030;
---display:'Fredoka','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
---body:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;color-scheme:light}
+:root{--ink:#0b0920;--cream:#fff6e6;--gold:#f6c453;--muted:#c9c3dd;--gold-top:#ffe39a;--gold-bottom:#f6b544;--gold-ink:#2a1633;
+--paper:#f6f3ee;--card:#fffdfa;--line:rgba(42,22,51,.08);--pink:#1f1b2d;--pmuted:#625b75;--plum:#2a1633;
+--kid:'Fredoka','Avenir Next Rounded','Arial Rounded MT Bold','PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
+--adult:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.65 var(--body)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--pink);font:17px/1.65 var(--adult)}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--display);line-height:1.18;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.1rem,8.4vw,3.6rem);font-weight:700}
-h2{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:600}
-h3{font-size:1.15rem;font-weight:600}
-p{margin:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{background:linear-gradient(180deg,#f58a5c 0%,#ffb067 100%)}
-.bar{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:12px}
-.name{display:flex;align-items:center;gap:10px;font:600 1.15rem var(--display)}
-.name img{width:40px;height:40px;border-radius:10px}
-.switch{font:600 .95rem var(--display);color:var(--ink);background:#fff;border:0;border-radius:99px;padding:8px 16px;text-decoration:none;cursor:pointer}
-.herogrid{display:grid;gap:12px;padding-top:12px}
-.herotext{display:grid;gap:14px;align-content:center}
-.lead{font-size:1.08rem;max-width:34em}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{background:#fff;border-radius:99px;padding:4px 13px;font-size:.9rem;font-weight:600}
-.status{font-weight:700}
-.art{width:100%;max-width:440px;margin:0 auto}
-.hero .art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.band{padding:56px 0}
-.split{display:grid;gap:28px}
-.sea{background:linear-gradient(180deg,#1c9ca7,#0e5d71);color:#fff}
-.sea .art,.sky .art{border-radius:22px}
-.moments{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}
-.moments h3{color:var(--sun);margin-bottom:2px}
-.sky{background:linear-gradient(180deg,#1659a8,#2597da);color:#fff}
-.sky p{margin-top:12px;font-size:1.05rem;max-width:32em}
-.parents{background:var(--mist)}
-.facts{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.facts li{background:#fff;border-radius:14px;padding:14px 16px}
-.facts b{display:block;font:600 1.05rem var(--display);color:var(--brand)}
-.faq{background:var(--paper)}
-.faq .wrap{max-width:720px}
-.qa{border-top:1px solid #e3dff2;padding:18px 0}
-.qa:first-of-type{margin-top:18px}
-.qa h3{margin-bottom:6px}
-.end{background:var(--night);color:#fff;text-align:center}
-.end p{margin:12px auto 24px;max-width:30em;color:#d6d3f0}
-.end .art{border-radius:22px}
-footer{background:var(--night);color:#b9b5da;text-align:center;padding:8px 20px 40px;font-size:.9rem}
-footer a{color:#fff;margin:0 8px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-@media (min-width:820px){
- .herogrid,.split{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
- .facts{grid-template-columns:repeat(3,1fr)}
+.narrow{max-width:720px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.night{background:var(--ink);color:var(--cream)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:8px}
+.name{display:flex;align-items:center;gap:8px;font:600 1.25rem/1 var(--kid)}
+.name img{width:32px;height:32px;border-radius:8px;background:#fff}
+.switch{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(11,9,32,.56);border:1px solid rgba(255,246,230,.3);color:var(--cream);font:500 1rem var(--kid);text-decoration:none;cursor:pointer}
+.hero{display:grid;gap:8px;padding-top:28px;text-align:center}
+.herotext{display:grid;gap:16px;justify-items:center;align-content:center}
+.wordmark{font:700 clamp(2.7rem,12vw,5rem)/1.06 var(--kid);background:linear-gradient(180deg,#fffaf0 10%,#ffd98a 60%,#f6a96b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(246,196,83,.33));padding-bottom:.06em;text-wrap:balance}
+.tagline{font:500 clamp(1.25rem,5vw,1.7rem)/1.3 var(--kid);text-wrap:balance}
+.lead{color:var(--muted);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:rgba(20,16,44,.84);border:1px solid rgba(255,246,230,.24);border-radius:999px;padding:5px 14px;font:500 .95rem var(--kid)}
+.status{display:inline-block;background:linear-gradient(180deg,var(--gold-top),var(--gold-bottom));color:var(--gold-ink);font:600 1rem var(--kid);border-radius:999px;padding:9px 20px;box-shadow:0 8px 24px rgba(246,185,74,.36),inset 0 -3px 0 #c4821b}
+.moon{width:100%;max-width:440px;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+
+.wish{padding:40px 0 64px;text-align:center}
+.wish .frame{border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:820px;margin:0 auto}
+.wish .frame img{width:100%}
+.wish p{font:500 clamp(1.3rem,5.2vw,1.9rem)/1.4 var(--kid);max-width:24em;margin:28px auto 0;text-wrap:balance}
+.wish p+p{margin-top:14px;color:#ffd98a}
+
+.paper{color:var(--pink);background:radial-gradient(92% 30% at 94% -2%,#fbf2e2 0%,rgba(251,242,226,0) 60%),radial-gradient(70% 30% at -6% 102%,#f1ede4 0%,rgba(241,237,228,0) 60%),var(--paper);border-radius:28px 28px 0 0;padding:52px 0 60px}
+.paper section+section{margin-top:64px}
+h2{font:800 clamp(1.55rem,6vw,2.2rem)/1.2 var(--adult);letter-spacing:-.02em;color:var(--plum)}
+.sub{margin-top:10px;color:var(--pmuted);max-width:34em}
+.grid{display:grid;gap:14px;margin-top:22px;margin-bottom:0;padding:0;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 18px rgba(46,32,54,.05);overflow:hidden}
+.card>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.body{padding:16px 18px 18px}
+.tag{display:inline-block;margin-bottom:8px;padding:2px 11px;border-radius:999px;background:#ffe7bd;color:var(--plum);font:600 .85rem var(--kid)}
+h3{font:780 1.12rem/1.3 var(--adult);letter-spacing:-.012em;color:var(--pink)}
+.body p{margin-top:6px;color:var(--pmuted);font-size:.98rem}
+.value{padding:16px 18px}
+.value h3{font:600 1.3rem var(--kid);color:var(--plum);display:flex;align-items:center;gap:8px}
+.value h3 img{width:22px;height:22px}
+.value p{margin-top:4px;color:var(--pmuted)}
+.sm{margin-top:22px;padding:18px 14px}
+.smrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 12px;padding:0;text-align:center}
+.smrow li{display:flex;flex-direction:column;align-items:center;gap:4px;color:#9c94a8;font-size:.8rem;line-height:1.25}
+.smrow li:last-child{color:var(--plum);font-weight:740}
+.sm p{font-size:.95rem;color:#544a63;text-align:center;max-width:36em;margin:0 auto}
+.worlds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.worlds li{position:relative;border-radius:16px;overflow:hidden}
+.worlds img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.worlds span{position:absolute;left:8px;bottom:8px;padding:2px 11px;border-radius:999px;background:rgba(20,14,36,.66);color:#fffaf0;font:600 .85rem var(--kid)}
+.friends{margin-top:14px;padding:18px}
+.friends p{color:var(--pmuted);margin-top:6px}
+.grown{margin-top:18px;padding:22px 20px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{position:relative;padding-left:28px;color:var(--pmuted);font-size:.98rem;line-height:1.5}
+.facts li::before{content:'';position:absolute;left:4px;top:.3em;width:6px;height:11px;border:solid var(--plum);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.facts b{display:block;color:var(--pink)}
+.faq{margin-top:22px;display:grid;gap:10px}
+.qa{padding:16px 18px}
+.qa p{margin-top:6px;color:var(--pmuted);font-size:.98rem}
+
+.end{text-align:center;padding:56px 0 36px}
+.lockup{position:relative;display:grid;place-items:center;min-height:240px;max-width:900px;margin:0 auto;border-radius:24px;overflow:hidden}
+.lockup>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lockup .wordmark{position:relative;font-size:clamp(2.6rem,11vw,5rem)}
+footer{margin-top:0;font-size:.9rem;color:var(--muted)}
+footer a{color:var(--cream);margin:0 10px;display:inline-block;padding:6px 0}
+
+@media (min-width:860px){
+ .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;text-align:left;padding-top:12px}
+ .herotext{justify-items:start}
+ .chips{justify-content:flex-start}
+ .moments{grid-template-columns:repeat(3,1fr)}
+ .values{grid-template-columns:repeat(4,1fr)}
+ .worlds{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .facts{grid-template-columns:repeat(3,1fr);gap:18px}
+ .smrow li{font-size:.95rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap bar"><div class="name"><img src="assets/icon.png" alt="" width="40" height="40">Cor AI</div><a class="switch" href="zh.html" lang="zh-CN">中文</a></div>
-  <div class="wrap herogrid">
+<header class="night">
+  <div class="wrap bar"><div class="name"><img src="assets/icon.png" alt="" width="32" height="32">Cor AI</div><a class="switch" href="zh.html" lang="zh-CN">中文</a></div>
+  <div class="wrap hero">
     <div class="herotext">
-      <h1>This time, the hero needs your child</h1>
+      <h1 class="wordmark">You are in the story</h1>
+      <p class="tagline">Every child. An adventure of their own.</p>
       <p class="lead">Cor AI is an interactive adventure app for children aged 6 to 8, on iPhone and iPad. Your child doesn’t just watch the story. They make choices, take the controls and help a friend get through it.</p>
       <ul class="chips"><li>Ages 6–8</li><li>No ads</li><li>No account</li><li>Not a chatbot</li></ul>
       <p class="status">In development. Not on the App Store yet.</p>
     </div>
-    <img class="art" src="assets/hero-en.webp" alt="Lumo cheers above an aircraft cockpit and says: Captain! Take the controls!" width="880" height="1253">
+    <img class="moon" src="assets/moon.webp" alt="A child in a spacesuit and the robot friend Ollo stand on the Moon, looking at Earth." width="780" height="1120">
   </div>
 </header>
 <main>
-<section class="band sea"><div class="wrap split">
-  <div><h2>What your child does in the story</h2><ul class="moments"><li><h3>Stays close when a friend is scared</h3><p>In the deep sea, Tumble turns pale and asks your child to hold on. Your child puts a finger on the screen, and Tumble’s color comes back.</p></li><li><h3>Takes the controls</h3><p>Above the clouds, Lumo calls your child captain, and together they help a troubled airliner land.</p></li><li><h3>Flies back for a friend</h3><p>Near Jupiter, Ollo gets stuck. Your child fires the jets and flies back to help.</p></li></ul></div>
-  <img class="art" src="assets/moments-en.webp" alt="Three moments from the app. Tumble asks: Could you hold my arm? Then: That’s better, you’re warm. Then: It’s even more scared than me!" width="880" height="1367">
+<section class="night wish"><div class="wrap">
+  <div class="frame"><img src="assets/room.webp" alt="A child stands in front of an old television, reaching toward the hero on the screen." width="1200" height="675"></div>
+  <p>As a child, did you ever dream of going on an adventure with your favorite cartoon hero?</p><p>This time, the hero needs your child.</p>
 </div></section>
-<section class="band sky"><div class="wrap split">
-  <div><h2>A whole new world every adventure</h2><p>The deep sea, outer space, the age of dinosaurs. Each adventure has its own world, its own story and an ending. More friends and worlds are on the way.</p></div>
-  <img class="art" src="assets/worlds-en.webp" alt="Scenes from the deep sea, outer space near Jupiter, and the age of dinosaurs." width="880" height="1487">
-</div></section>
-<section class="band parents"><div class="wrap">
-  <h2>For parents</h2>
-  <ul class="facts"><li><b>No ads</b>The app shows no advertising.</li><li><b>No account or sign-up</b>Your child can start without an email or a password.</li><li><b>No chat</b>There is no live chat with characters or with strangers.</li><li><b>No tracking</b>No third-party analytics and no cross-app tracking.</li><li><b>No microphone, camera or location</b>The app does not ask for access to them.</li><li><b>Stays on your device</b>Progress and memories are saved on the iPhone or iPad.</li><li><b>Plays offline</b>Once installed, adventures play without a connection.</li><li><b>Parent check</b>Purchases and outside links sit behind it.</li><li><b>Something to talk about</b>The parent area shows moments from your child’s adventures, such as the time they went back for a friend.</li></ul>
-</div></section>
-<section class="band faq"><div class="wrap">
-  <h2>Questions parents ask</h2>
-  <div class="qa"><h3>What is Cor AI?</h3><p>Cor AI is an interactive adventure app for children aged 6 to 8. The child is part of the story: they make choices and act, and the friends in the story respond.</p></div><div class="qa"><h3>Is it a cartoon or a game?</h3><p>It is an interactive story. It is not an endless feed of short videos, not a game built around chasing rewards, and not a story your child only watches.</p></div><div class="qa"><h3>Does it use AI? Is it a chatbot?</h3><p>We use AI tools to help create the animation, stories and voices. It is not a chatbot. Nothing is generated while your child plays: every line and reply comes inside the app.</p></div><div class="qa"><h3>What languages does it support?</h3><p>Character voices are in English. The interface and subtitles are available in English and Chinese.</p></div><div class="qa"><h3>What information does it collect?</h3><p>We do not collect personal information from children. What your child does in the app is saved on your device. Apple handles payments.</p></div><div class="qa"><h3>Can I get it now?</h3><p>Not yet. Cor AI is still in development and is not on the App Store.</p></div><div class="qa"><h3>Who makes it?</h3><p>Cor AI is made by Zhu Hong.</p></div>
-</div></section>
-<section class="band end"><div class="wrap">
-  <h2>Their own extraordinary adventure</h2><p>We hope that after children put the screen down, they keep the courage they found there.</p>
-  <img class="art" src="assets/moon.webp" alt="A child in a spacesuit and Ollo on the Moon, looking at Earth." width="880" height="1380">
-</div></section>
+<div class="paper">
+  <section class="wrap"><h2>Brave together, into the unknown</h2><p class="sub">A chance to explore, to help a friend, and to be a little brave.</p><ul class="grid moments"><li class="card"><img src="assets/m-sea.webp" alt="Tumble, gone pale in the dark sea, with a finger on the screen beside her."><div class="body"><span class="tag">Courage</span><h3>Stays close when a friend is scared</h3><p>In the deep sea, Tumble turns pale and asks your child to hold on. Your child puts a finger on the screen, and Tumble’s color comes back.</p></div></li><li class="card"><img src="assets/m-sky.webp" alt="The view from a cockpit, with Lumo flying outside among the clouds."><div class="body"><span class="tag">Take the controls</span><h3>Captain, the plane is yours</h3><p>Above the clouds, Lumo calls your child captain, and together they help a troubled airliner land.</p></div></li><li class="card"><img src="assets/m-space.webp" alt="Ollo flying through golden clouds near Jupiter."><div class="body"><span class="tag">For a friend</span><h3>Flies back to help</h3><p>Near Jupiter, Ollo gets stuck. Your child fires the jets and flies back.</p></div></li></ul></section>
+  <section class="wrap"><h2>What we hope they take with them</h2><p class="sub">We hope that when children put the screen down, they carry the courage they found here into the unknown.</p><ul class="grid values"><li class="card value"><h3><img src="assets/icon.png" alt="">Courage</h3><p>Facing the unknown and taking the first step.</p></li><li class="card value"><h3><img src="assets/icon.png" alt="">Curiosity</h3><p>Wondering what is out there, and going to look.</p></li><li class="card value"><h3><img src="assets/icon.png" alt="">Connection</h3><p>Trusting a friend and working together.</p></li><li class="card value"><h3><img src="assets/icon.png" alt="">Agency</h3><p>Believing that what you do can change what happens.</p></li></ul></section>
+  <section class="wrap narrow"><h2>Screen time that matters</h2><div class="card sm"><ul class="smrow"><li><svg viewBox="0 0 44 38" width="44" height="38" fill="none" aria-hidden="true">
+    <path d="M5 14.5L7 12.2l2 2.3M7 12.5v13M5 23.5l2 2.3 2-2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="5.5" width="16" height="27" rx="3.2" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12.5 13h15M12.5 25h15" stroke="currentColor" stroke-width="1.15" opacity="0.55"/>
+    <path d="M18.2 16.7l4.4 2.3-4.4 2.3z" fill="currentColor" opacity="0.6"/>
+    <circle cx="35" cy="8.5" r="7.2" fill="#e5dfd6" stroke="#a69cb2" stroke-width="1.25"/><path d="M32 5.5l6 6M38 5.5l-6 6" stroke="#665b76" stroke-width="1.95" stroke-linecap="round"/>
+  </svg><span>Scrolling</span></li><li><svg viewBox="0 0 44 38" width="44" height="38" fill="none" aria-hidden="true">
+    <circle cx="19" cy="9.5" r="4.2" stroke="currentColor" stroke-width="1.45"/>
+    <path d="M19 7.6v3.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M9 22.5c0-3 2.2-5 5.2-5h9.6c3 0 5.2 2 5.2 5l1.3 5.8a2.4 2.4 0 0 1-4.1 2l-2.3-2.2h-9.8l-2.3 2.2a2.4 2.4 0 0 1-4.1-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M13.5 21.5v3M12 23h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="23.8" cy="22" r="1" fill="currentColor"/><circle cx="25.8" cy="24" r="1" fill="currentColor"/>
+    <circle cx="35" cy="8.5" r="7.2" fill="#e5dfd6" stroke="#a69cb2" stroke-width="1.25"/><path d="M32 5.5l6 6M38 5.5l-6 6" stroke="#665b76" stroke-width="1.95" stroke-linecap="round"/>
+  </svg><span>Chasing rewards</span></li><li><svg viewBox="0 0 44 38" width="44" height="38" fill="none" aria-hidden="true">
+    <rect x="6" y="6.5" width="24" height="15" rx="3" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M16.2 11.2l5 2.8-5 2.8z" fill="currentColor" opacity="0.6"/>
+    <circle cx="18" cy="26.2" r="2.6" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M11.5 34c1-2.8 3.4-4.2 6.5-4.2s5.5 1.4 6.5 4.2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+    <circle cx="35" cy="8.5" r="7.2" fill="#e5dfd6" stroke="#a69cb2" stroke-width="1.25"/><path d="M32 5.5l6 6M38 5.5l-6 6" stroke="#665b76" stroke-width="1.95" stroke-linecap="round"/>
+  </svg><span>Just watching</span></li><li><svg viewBox="0 0 44 38" width="44" height="38" fill="none" aria-hidden="true">
+    <g transform="translate(4 4) scale(0.31) translate(-3.71 1.46)">
+      <path d="M42 38 L23 20 M57 35 L62 13 M68 51 L86 42 M61 68 L77 83 M39 66 L23 81" stroke="#7A5DD2" stroke-width="10.5" stroke-linecap="round"/>
+      <circle cx="50" cy="51" r="10.5" fill="#EDAF4E"/>
+    </g>
+    <circle cx="36" cy="8.5" r="6.8" fill="#2a1633"/><path d="M32.8 8.6l2.1 2.1 4.2-4.3" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>Taking part</span></li></ul><p>With AI, we create adventures children can step into. Alongside their heroes, they shape the story through their own choices.</p></div></section>
+  <section class="wrap"><h2>A whole new world every adventure</h2><p class="sub">Each adventure has its own world, its own story and an ending. We’ll keep adding new heroes, worlds and adventures.</p><ul class="grid worlds"><li><img src="assets/w-space.webp" alt=""><span>Space</span></li><li><img src="assets/w-ocean.webp" alt=""><span>Ocean</span></li><li><img src="assets/w-fantasy.webp" alt=""><span>Fantasy</span></li><li><img src="assets/w-dino.webp" alt=""><span>Dinosaurs</span></li></ul>
+    <div class="card friends"><h3>Friends who remember you</h3><p>Friends who respond to what your child does and remember what they’ve shared.</p></div></section>
+  <section class="wrap"><span class="tag">For grown-ups</span><h2>What parents can count on</h2><div class="card grown"><ul class="facts"><li><b>No ads</b>The app shows no advertising.</li><li><b>No account or sign-up</b>Your child can start without an email or a password.</li><li><b>No chat</b>No live chat with characters or with strangers.</li><li><b>No tracking</b>No third-party analytics and no cross-app tracking.</li><li><b>No microphone, camera or location</b>The app does not ask for access to them.</li><li><b>Stays on your device</b>Progress and memories are saved on the iPhone or iPad.</li><li><b>Plays offline</b>Once installed, adventures play without a connection.</li><li><b>Parent check</b>Purchases and outside links sit behind it.</li><li><b>Something to talk about</b>The parent area shows moments from your child’s adventures.</li></ul></div></section>
+  <section class="wrap narrow"><h2>Questions parents ask</h2><div class="faq"><div class="card qa"><h3>What is Cor AI?</h3><p>Cor AI is an interactive adventure app for children aged 6 to 8. The child is part of the story: they make choices and act, and the friends in the story respond.</p></div><div class="card qa"><h3>Is it a cartoon or a game?</h3><p>It is an interactive story. It is not an endless feed of short videos, not a game built around chasing rewards, and not a story your child only watches.</p></div><div class="card qa"><h3>Does it use AI? Is it a chatbot?</h3><p>We use AI tools to help create the animation, stories and voices. It is not a chatbot. Nothing is generated while your child plays: every line and reply comes inside the app.</p></div><div class="card qa"><h3>What languages does it support?</h3><p>Character voices are in English. The interface and subtitles are available in English and Chinese.</p></div><div class="card qa"><h3>What information does it collect?</h3><p>We do not collect personal information from children. What your child does in the app is saved on your device. Apple handles payments.</p></div><div class="card qa"><h3>Can I get it now?</h3><p>Not yet. Cor AI is still in development and is not on the App Store.</p></div><div class="card qa"><h3>Who makes it?</h3><p>Cor AI is made by Zhu Hong.</p></div></div></section>
+</div>
 </main>
-<footer><p><a href="https://cornpiess.github.io/cor-ai/privacy.html">Privacy</a><a href="https://cornpiess.github.io/cor-ai/terms.html">Terms</a><a href="https://cornpiess.github.io/cor-ai/support.html">Support</a></p><p>© 2026 Zhu Hong</p></footer>
+<div class="night end"><div class="wrap">
+  <div class="lockup"><img src="assets/ring.webp" alt=""><span class="wordmark">Cor AI</span></div>
+  <p class="tagline" style="margin:18px 0 22px;color:var(--cream)">Every child. An adventure of their own.</p>
+  <footer><p class="status">In development. Not on the App Store yet.</p><p style="margin-top:20px"><a href="https://cornpiess.github.io/cor-ai/privacy.html">Privacy</a><a href="https://cornpiess.github.io/cor-ai/terms.html">Terms</a><a href="https://cornpiess.github.io/cor-ai/support.html">Support</a></p><p>© 2026 Zhu Hong</p></footer>
+</div></div>
 </body>
 </html>
